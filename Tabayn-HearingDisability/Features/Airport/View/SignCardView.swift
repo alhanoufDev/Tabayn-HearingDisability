@@ -17,15 +17,9 @@ struct SignCardView: View {
                         .allowsHitTesting(false)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 24))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24)
-                        .stroke(Color(hex: 0xE1E9E8), lineWidth: 1)
-                )
                 .softShadow()
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        // النجمة زر مستقل فوق البطاقة (يسار أعلى)
         .overlay(alignment: .topTrailing) {
             Button(action: onFavorite) {
                 Image(systemName: card.isFavorite ? "star.fill" : "star")
@@ -36,7 +30,6 @@ struct SignCardView: View {
             }
             .buttonStyle(.plain)
             .padding(12)
-            .accessibilityLabel(card.isFavorite ? "إزالة من المفضلة" : "إضافة للمفضلة")
         }
     }
 }

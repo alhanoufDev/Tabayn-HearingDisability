@@ -1,28 +1,28 @@
 import Foundation
 import Observation
 
-// ViewModel
 @Observable
 final class AirportViewModel {
-    private(set) var cards: [SignCard] = (0..<6).map {
-        SignCard(videoName: "sign\($0 + 1)", isFavorite: $0 < 2)
-    }
+    let place: Place
+    private(set) var cards: [SignCard]
     private(set) var selectedID: SignCard.ID?
 
-    var selectedCard: SignCard? { cards.first { $0.id == selectedID } }
-
-    func select(_ card: SignCard) {
-        selectedID = card.id
+    init(place: Place) {
+        self.place = place
+        cards = (1...6).map {
+            SignCard(videoName: "\(place.rawValue)\($0)", isFavorite: $0 <= 2)
+        }
     }
 
+    func select(_ card: SignCard) { selectedID = card.id }
+
     func toggleFavorite(_ card: SignCard) {
-        guard let index = cards.firstIndex(where: { $0.id == card.id }) else { return }
-        cards[index].isFavorite.toggle()
+        guard let i = cards.firstIndex(where: { $0.id == card.id }) else { return }
+        cards[i].isFavorite.toggle()
     }
 
     func continueTapped() {
-        guard let card = selectedCard else { return }
-        // TODO: انتقل للشاشة التالية
-        print("Selected:", card.id)
+        guard selectedID != nil else { return }
+        print("Continue")
     }
 }

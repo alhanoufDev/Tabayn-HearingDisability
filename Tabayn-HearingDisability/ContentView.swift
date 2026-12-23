@@ -9,7 +9,8 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+   //ContentView()
+    RootView()
 }
 
 #Playground {

@@ -13,7 +13,7 @@ struct RootView: View {
             }
             .navigationDestination(for: Route.self) { route in
                 switch route {
-                case .phrases(let place): Text(place.rawValue)
+                case .phrases(let place): AirportView(place: place)
                 case .showToStaff: Text("اعرض للموظف")
                 case .staffReply: Text("رد الموظف")
                 }
