@@ -1,6 +1,6 @@
 /// أسماء الشاشات للتنقل
 enum Route: Hashable {
-    case airport
+    case phrases(Place)
     case showToStaff
     case staffReply
 }
