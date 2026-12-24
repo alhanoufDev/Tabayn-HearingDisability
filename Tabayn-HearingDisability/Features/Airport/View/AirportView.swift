@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct AirportView: View {
-    @State private var viewModel: AirportViewModel
+    private let onContinue: (ShowToStaffModel) -> Void
+@State private var viewModel: AirportViewModel
     @Environment(\.dismiss) private var dismiss
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 2)
 
-    init(place: Place) {
+    init(place: Place, onContinue: @escaping (ShowToStaffModel) -> Void = { _ in }) {
+        self.onContinue = onContinue
         _viewModel = State(initialValue: AirportViewModel(place: place))
     }
 
@@ -56,7 +58,9 @@ struct AirportView: View {
     }
 
     private var continueButton: some View {
-        Button(action: viewModel.continueTapped) {
+        Button {
+            if let request = viewModel.selectedRequest { onContinue(request) }
+        } label: {
             Text("استمـــرار")
                 .bold()
                 .foregroundStyle(.white)

@@ -7,10 +7,15 @@ final class AirportViewModel {
     private(set) var cards: [SignCard]
     private(set) var selectedID: SignCard.ID?
 
+    // سؤال البطاقة المختارة
+    var selectedRequest: ShowToStaffModel? {
+        cards.first { $0.id == selectedID }?.request
+    }
+
     init(place: Place) {
         self.place = place
-        cards = (1...6).map {
-            SignCard(videoName: "\(place.rawValue)\($0)", isFavorite: $0 <= 2)
+        cards = Phrase.list(for: place).map {
+            SignCard(videoName: $0.video, request: $0.request)
         }
     }
 
@@ -19,10 +24,5 @@ final class AirportViewModel {
     func toggleFavorite(_ card: SignCard) {
         guard let i = cards.firstIndex(where: { $0.id == card.id }) else { return }
         cards[i].isFavorite.toggle()
-    }
-
-    func continueTapped() {
-        guard selectedID != nil else { return }
-        print("Continue")
     }
 }
