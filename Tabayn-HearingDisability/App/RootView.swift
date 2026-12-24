@@ -5,12 +5,7 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            VStack(spacing: 20) {
-                Button("المطار") { path.append(.phrases(.airport)) }
-                Button("المقهى") { path.append(.phrases(.cafe)) }
-                Button("المطعم") { path.append(.phrases(.restaurant)) }
-                Button("التسوق") { path.append(.phrases(.market)) }
-            }
+            CategoryView { place in path.append(.phrases(place)) }
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .phrases(let place): AirportView(place: place)
