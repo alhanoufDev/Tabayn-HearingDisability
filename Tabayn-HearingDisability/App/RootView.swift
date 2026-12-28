@@ -1,4 +1,5 @@
 import SwiftUI
+import AVKit
 
 struct RootView: View {
     @State private var path: [Route] = []
@@ -13,11 +14,46 @@ struct RootView: View {
                     case .showToStaff(let request):
                         ShowToStaffView(request: request) { path.append(.staffReply($0)) }
                     case .staffReply(let answer):
-                        Text(answer) // واجهة رد الموظف لاحقاً
+                        AnswerVideoView(answer: answer)
                     }
                 }
         }
         .environment(\.layoutDirection, .rightToLeft)
+    }
+}
+
+/// واجهة رد الموظف: مقطع الإشارة + النص
+struct AnswerVideoView: View {
+    let answer: String
+    @State private var player: AVPlayer?
+
+    var body: some View {
+        VStack(spacing: 24) {
+            if let player {
+                VideoPlayer(player: player)
+                    .aspectRatio(16/9, contentMode: .fit)
+            }
+            Text(answer)
+                .font(.largeTitle.bold())
+        }
+        .padding()
+        .onAppear { playVideo() }
+        .onDisappear { player?.pause() }
+    }
+
+    private func playVideo() {
+        guard let name = AnswerVideo.video(for: answer) else {
+            print("ما فيه اسم مقطع للرد: \(answer)")
+            return
+        }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "mp4")
+                ?? Bundle.main.url(forResource: name, withExtension: "mov")
+        else {
+            print("ملف المقطع غير موجود: \(name)")
+            return
+        }
+        player = AVPlayer(url: url)
+        player?.play()
     }
 }
 

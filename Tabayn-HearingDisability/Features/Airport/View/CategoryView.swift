@@ -23,24 +23,7 @@ struct CategoryView: View {
     }
 
     private var medallion: some View {
-        ZStack {
-            ForEach(rings, id: \.size) { ring in
-                Circle()
-                    .stroke(Color(hex: ring.color), lineWidth: ring.width)
-                    .frame(width: ring.size, height: ring.size)
-            }
-
-            Circle()
-                .fill(Color(hex: 0xF4DA99).gradient)
-                .frame(width: 184, height: 184)
-                .overlay {
-                    Image("signer")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(20)
-                }
-                .softShadow()
-        }
+        GreetingMedallion()
     }
 
     private func tile(_ place: Place) -> some View {

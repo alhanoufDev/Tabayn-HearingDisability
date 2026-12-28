@@ -4,8 +4,9 @@ import AVFoundation
 /// فيديو صامت يتكرر، ويدعم الخلفية الشفافة
 struct LoopingVideoView: UIViewRepresentable {
     let name: String
+    var fill: Bool = false          // true = يملأ الإطار ويقص الزوائد
 
-    func makeUIView(context: Context) -> PlayerView { PlayerView(name: name) }
+    func makeUIView(context: Context) -> PlayerView { PlayerView(name: name, fill: fill) }
     func updateUIView(_ uiView: PlayerView, context: Context) {}
 
     final class PlayerView: UIView {
@@ -13,7 +14,7 @@ struct LoopingVideoView: UIViewRepresentable {
         private let player = AVQueuePlayer()
         private var looper: AVPlayerLooper?
 
-        init(name: String) {
+        init(name: String, fill: Bool) {
             super.init(frame: .zero)
             backgroundColor = .clear
             guard let url = Bundle.main.url(forResource: name, withExtension: "mov")
@@ -25,7 +26,7 @@ struct LoopingVideoView: UIViewRepresentable {
             player.isMuted = true
             let playerLayer = layer as! AVPlayerLayer
             playerLayer.player = player
-            playerLayer.videoGravity = .resizeAspect
+            playerLayer.videoGravity = fill ? .resizeAspectFill : .resizeAspect
             playerLayer.pixelBufferAttributes = [
                 kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
             ]
