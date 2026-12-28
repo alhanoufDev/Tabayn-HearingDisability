@@ -16,8 +16,9 @@ struct LoopingVideoView: UIViewRepresentable {
         init(name: String) {
             super.init(frame: .zero)
             backgroundColor = .clear
-            guard let url = Bundle.main.url(forResource: name, withExtension: "mov") else {
-                print("Video not found: \(name).mov")
+            guard let url = Bundle.main.url(forResource: name, withExtension: "mov")
+                    ?? Bundle.main.url(forResource: name, withExtension: "mp4") else {
+                print("Video not found: \(name)")
                 return
             }
             looper = AVPlayerLooper(player: player, templateItem: AVPlayerItem(url: url))
@@ -38,4 +39,9 @@ struct LoopingVideoView: UIViewRepresentable {
             window == nil ? player.pause() : player.play()
         }
     }
+}
+
+#Preview {
+    LoopingVideoView(name: "airport1")
+        .frame(width: 169, height: 184)
 }

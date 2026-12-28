@@ -5,23 +5,22 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            VStack(spacing: 20) {
-                Button("المطار") { path.append(.phrases(.airport)) }
-                Button("المقهى") { path.append(.phrases(.cafe)) }
-                Button("المطعم") { path.append(.phrases(.restaurant)) }
-                Button("التسوق") { path.append(.phrases(.market)) }
-            }
-            .navigationDestination(for: Route.self) { route in
-                switch route {
-                case .phrases(let place): Text(place.rawValue)
-                case .showToStaff: Text("اعرض للموظف")
-                case .staffReply: Text("رد الموظف")
+            CategoryView { place in path.append(.phrases(place)) }
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .phrases(let place):
+                        AirportView(place: place) { path.append(.showToStaff($0)) }
+                    case .showToStaff(let request):
+                        ShowToStaffView(request: request) { path.append(.staffReply($0)) }
+                    case .staffReply(let answer):
+                        Text(answer) // واجهة رد الموظف لاحقاً
+                    }
                 }
-            }
         }
         .environment(\.layoutDirection, .rightToLeft)
     }
 }
+
 #Preview {
     RootView()
 }
