@@ -1,5 +1,6 @@
+//  Created by Miznah Almodaibri
+
 import SwiftUI
-import AVKit
 
 struct RootView: View {
     @State private var path: [Route] = []
@@ -25,35 +26,62 @@ struct RootView: View {
 /// واجهة رد الموظف: مقطع الإشارة + النص
 struct AnswerVideoView: View {
     let answer: String
-    @State private var player: AVPlayer?
+    @Environment(\.dismiss) private var dismiss
+
+    private let teal = Color(hex: 0x0B626B)
+    private let shadowColor = Color(hex: 0x1C1C1E).opacity(0.09)
 
     var body: some View {
-        VStack(spacing: 24) {
-            if let player {
-                VideoPlayer(player: player)
+        VStack(spacing: 0) {
+            backButton
+            Spacer()
+
+            if let name = AnswerVideo.video(for: answer) {
+                AnswerPlayerView(name: name)
                     .aspectRatio(16/9, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+                    .padding(8)
+                    .background(
+                        RoundedRectangle(cornerRadius: 24)
+                            .fill(.white)
+                            .shadow(color: shadowColor, radius: 9, y: 6)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 24)
+                            .strokeBorder(teal, lineWidth: 2)
+                    )
             }
+
             Text(answer)
-                .font(.largeTitle.bold())
+                .font(.custom("GeezaPro-Bold", size: 34))
+                .foregroundStyle(teal)
+                .padding(.top, 24)
+
+            Spacer()
         }
-        .padding()
-        .onAppear { playVideo() }
-        .onDisappear { player?.pause() }
+        .padding(.horizontal, 24)
+      
+
+        .background(GlassBackground())
+        .toolbar(.hidden, for: .navigationBar)
     }
 
-    private func playVideo() {
-        guard let name = AnswerVideo.video(for: answer) else {
-            print("ما فيه اسم مقطع للرد: \(answer)")
-            return
+    // نفس زر الرجوع في صفحة الموظف
+    private var backButton: some View {
+        HStack {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.backward")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(teal)
+                    .frame(width: 48, height: 48)
+                    .background(Circle().fill(.white.opacity(0.65))
+                        .shadow(color: shadowColor, radius: 9, y: 6))
+                    .overlay(Circle().strokeBorder(.white, lineWidth: 1))
+            }
+            .accessibilityLabel("رجوع")
+            Spacer()
         }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "mp4")
-                ?? Bundle.main.url(forResource: name, withExtension: "mov")
-        else {
-            print("ملف المقطع غير موجود: \(name)")
-            return
-        }
-        player = AVPlayer(url: url)
-        player?.play()
+        .padding(.top, 2)
     }
 }
 
