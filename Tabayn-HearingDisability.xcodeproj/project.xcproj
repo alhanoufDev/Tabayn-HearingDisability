@@ -11,12 +11,53 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Tabayn-HearingDisability", "target-membership": [ "Tabayn-HearingDisability" ] },
+    { "path": "TabaynWidgetExtension.entitlements" },
     {
+      "kind": "folder",
+      "path": "Tabayn-HearingDisability",
+      "target-membership": [
+        "Tabayn-HearingDisability",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Tabayn-HearingDisability",
+          "exclusions": [
+            "Info.plist",
+          ],
+        }, {
+          "target": "TabaynWidgetExtension",
+          "inclusions": [
+            "App/FavoritesStore.swift",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "TabaynWidget",
+      "target-membership": [
+        "TabaynWidgetExtension",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "TabaynWidgetExtension",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
+      "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<SDK>/System/Library/Frameworks/WidgetKit.framework", "target-membership": [ "TabaynWidgetExtension/frameworks" ] },
+        { "path": "<SDK>/System/Library/Frameworks/SwiftUI.framework", "target-membership": [ "TabaynWidgetExtension/frameworks" ] },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/Tabayn-HearingDisability.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/TabaynWidgetExtension.appex", "id": "2A352AB330E4633A006486B6", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Tabayn-HearingDisability/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -26,14 +67,23 @@
       "id": "000000000000000100000000",
       "product": "Products/Tabayn-HearingDisability.app",
       "product-type": "application",
+      "dependencies": [
+        "TabaynWidgetExtension",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "Tabayn-HearingDisability/Tabayn-HearingDisability.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "2",
         "ENABLE_APP_SANDBOX": "YES",
@@ -41,6 +91,10 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Tabayn-HearingDisability/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "تبـيَّن",
+        "INFOPLIST_KEY_NSMicrophoneUsageDescription": "نحتاج المايك عشان نكتب كلام الموظف",
+        "INFOPLIST_KEY_NSSpeechRecognitionUsageDescription": "عشان نحول كلام الموظف إلى نص",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",
@@ -68,6 +122,46 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
+      "name": "TabaynWidgetExtension",
+      "id": "2A352AB230E4633A006486B6",
+      "product": "Products/TabaynWidgetExtension.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME": "WidgetBackground",
+        "CODE_SIGN_ENTITLEMENTS": "TabaynWidgetExtension.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "TabaynWidget/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "تبـيَّن",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.2",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.meznahalmuthaybiri.TabaynHearingDisability.TabaynWidget",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS": "YES",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
   ],
@@ -143,5 +237,5 @@
     "XROS_DEPLOYMENT_TARGET": "27.3",
   },
   "last-upgrade": "27.2",
-  "last-swift-update": "27.0",
+  "last-swift-update": "27.2",
 }

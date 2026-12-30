@@ -26,7 +26,7 @@ struct LoopingVideoView: UIViewRepresentable {
             player.isMuted = true
             let playerLayer = layer as! AVPlayerLayer
             playerLayer.player = player
-            playerLayer.videoGravity = fill ? .resizeAspectFill : .resizeAspect
+            playerLayer.videoGravity = .resizeAspectFill
             playerLayer.pixelBufferAttributes = [
                 kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
             ]
