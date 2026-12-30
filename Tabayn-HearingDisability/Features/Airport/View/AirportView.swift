@@ -2,7 +2,7 @@ import SwiftUI
 
 struct AirportView: View {
     private let onContinue: (ShowToStaffModel) -> Void
-@State private var viewModel: AirportViewModel
+    @State private var viewModel: AirportViewModel
     @Environment(\.dismiss) private var dismiss
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 2)
 
@@ -20,7 +20,12 @@ struct AirportView: View {
                         SignCardView(
                             card: card,
                             isSelected: card.id == viewModel.selectedID,
-                            onSelect: { viewModel.select(card) },
+                            onSelect: {
+                                viewModel.select(card)
+                                if let request = viewModel.selectedRequest {
+                                    onContinue(request)
+                                }
+                            },
                             onFavorite: { viewModel.toggleFavorite(card) }
                         )
                     }
@@ -29,7 +34,6 @@ struct AirportView: View {
                 .padding(.top, 72)
                 .padding(.bottom, 24)
             }
-            continueButton
         }
         .background(Color(hex: 0xF3F7F6).ignoresSafeArea())
         .navigationBarBackButtonHidden()
@@ -55,27 +59,6 @@ struct AirportView: View {
             }
         }
         .padding(.horizontal, 24)
-    }
-
-    private var continueButton: some View {
-        Button {
-            if let request = viewModel.selectedRequest { onContinue(request) }
-        } label: {
-            Text("استمـــرار")
-                .bold()
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 56)
-                .background(Color.teal3A, in: Capsule())
-                .overlay(alignment: .trailing) {
-                    Image(systemName: "arrow.left")
-                        .foregroundStyle(Color.teal3A)
-                        .frame(width: 40, height: 40)
-                        .background(.white, in: Circle())
-                        .padding(.trailing, 8)
-                }
-        }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 8)
     }
 }
 
