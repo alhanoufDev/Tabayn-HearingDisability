@@ -25,4 +25,7 @@ final class AirportViewModel {
         guard let i = cards.firstIndex(where: { $0.id == card.id }) else { return }
         cards[i].isFavorite.toggle()
     }
+    var sortedCards: [SignCard] {
+        cards.filter(\.isFavorite) + cards.filter { !$0.isFavorite }
+    }
 }

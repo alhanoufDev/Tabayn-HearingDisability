@@ -16,7 +16,7 @@ struct AirportView: View {
             header
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 24) {
-                    ForEach(viewModel.cards) { card in
+                    ForEach(viewModel.sortedCards) { card in
                         SignCardView(
                             card: card,
                             isSelected: card.id == viewModel.selectedID,
