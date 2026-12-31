@@ -2,7 +2,7 @@ import SwiftUI
 
 struct AirportView: View {
     private let onContinue: (ShowToStaffModel) -> Void
-@State private var viewModel: AirportViewModel
+    @State private var viewModel: AirportViewModel
     @Environment(\.dismiss) private var dismiss
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 2)
 
@@ -14,25 +14,55 @@ struct AirportView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+
+            if !viewModel.favorites.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .top, spacing: 12) {
+                        ForEach(viewModel.favorites) { favoriteItem($0) }
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 12)
+                }
+                Divider().padding(.horizontal, 24)
+            }
+
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 24) {
-                    ForEach(viewModel.sortedCards) { card in
+                    ForEach(viewModel.cards) { card in
                         SignCardView(
                             card: card,
-                            isSelected: card.id == viewModel.selectedID,
-                            onSelect: { viewModel.select(card) },
-                            onFavorite: { viewModel.toggleFavorite(card) }
+                            isSelected: false,
+                            onSelect: { onContinue(card.request) },
+                            onFavorite: { withAnimation { viewModel.toggleFavorite(card) } }
                         )
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 72)
-                .padding(.bottom, 24)
+                .padding(24)
             }
-            continueButton
         }
         .background(Color(hex: 0xF3F7F6).ignoresSafeArea())
         .navigationBarBackButtonHidden()
+    }
+
+    private func favoriteItem(_ card: SignCard) -> some View {
+        Button { onContinue(card.request) } label: {
+            VStack(spacing: 6) {
+                LoopingVideoView(name: card.videoName, fills: true)
+                    .frame(width: 72, height: 72)
+                    .clipShape(Circle())
+                    .allowsHitTesting(false)
+                    .padding(3)
+                    .overlay(Circle().stroke(Color.teal3A, lineWidth: 2))
+
+                Text(card.request.question)
+                    .font(.custom("GeezaPro", size: 11))
+                    .foregroundStyle(Color.teal3A)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .frame(width: 84)
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     private var header: some View {
@@ -55,27 +85,6 @@ struct AirportView: View {
             }
         }
         .padding(.horizontal, 24)
-    }
-
-    private var continueButton: some View {
-        Button {
-            if let request = viewModel.selectedRequest { onContinue(request) }
-        } label: {
-            Text("استمـــرار")
-                .bold()
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 56)
-                .background(Color.teal3A, in: Capsule())
-                .overlay(alignment: .trailing) {
-                    Image(systemName: "arrow.left")
-                        .foregroundStyle(Color.teal3A)
-                        .frame(width: 40, height: 40)
-                        .background(.white, in: Circle())
-                        .padding(.trailing, 8)
-                }
-        }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 8)
     }
 }
 

@@ -1,11 +1,18 @@
 import SwiftUI
 import AVFoundation
 
-/// فيديو صامت يتكرر، ويدعم الخلفية الشفافة
 struct LoopingVideoView: UIViewRepresentable {
     let name: String
+    var fills = false
 
-    func makeUIView(context: Context) -> PlayerView { PlayerView(name: name) }
+    func makeUIView(context: Context) -> PlayerView {
+        let view = PlayerView(name: name)
+        if fills {
+            (view.layer as! AVPlayerLayer).videoGravity = .resizeAspectFill
+        }
+        return view
+    }
+
     func updateUIView(_ uiView: PlayerView, context: Context) {}
 
     final class PlayerView: UIView {
@@ -33,7 +40,6 @@ struct LoopingVideoView: UIViewRepresentable {
 
         required init?(coder: NSCoder) { fatalError() }
 
-        // يشتغل وهو ظاهر ويوقف لما يختفي
         override func didMoveToWindow() {
             super.didMoveToWindow()
             window == nil ? player.pause() : player.play()
@@ -42,6 +48,6 @@ struct LoopingVideoView: UIViewRepresentable {
 }
 
 #Preview {
-    LoopingVideoView(name: "airport1")
+    LoopingVideoView(name: "WhereIsMyGate")
         .frame(width: 169, height: 184)
 }
