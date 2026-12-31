@@ -34,11 +34,11 @@ struct CategoryView: View {
                 .fill(Color(hex: 0xF4DA99).gradient)
                 .frame(width: 184, height: 184)
                 .overlay {
-                    Image("signer")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(20)
+                    LoopingVideoView(name: "welcome")
+                        .scaleEffect(1.8)          // يعبي الدائرة
+                        .allowsHitTesting(false)
                 }
+                .clipShape(Circle())               // يقص الزايد
                 .softShadow()
         }
     }
