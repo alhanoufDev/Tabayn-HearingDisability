@@ -1,5 +1,5 @@
 <p align="center">
-<img src="tabayn_icon.png" width="160" alt="Tabayn app icon">
+<img src="TABAYUN_AppIcon_Dark.png" width="160" alt="Tabayn app icon">
 </p>
 
 <h1 align="center">Tabayn | تبايُن</h1>
